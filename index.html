@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Juego de parchís y organizador de mochila escolar">
+  <title>Mis aplicaciones</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Mi espacio digital</h1>
+    <p>Juega al parchís y organiza tu día a día.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="parchis">🎲 Parchís</button>
+    <button class="tab" data-tab="mochila">🎒 Mi mochila</button>
+  </nav>
+
+  <main>
+    <!-- JUEGO DEL PARCHÍS -->
+    <section id="parchis" class="page active">
+      <div class="section-heading">
+        <h2>🎲 Parchís contra el ordenador</h2>
+        <p>Consigue llevar tus cuatro fichas hasta la meta antes que el ordenador.</p>
+      </div>
+
+      <div class="game-layout">
+        <div class="board-container">
+          <div id="board" class="board">
+            <div class="board-center">
+              <span>🏆</span>
+              <strong>META</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="game-panel">
+          <div class="player-card human-card">
+            <span>🔴</span>
+            <div>
+              <strong>Tu turno</strong>
+              <p id="human-count">0 / 4 fichas en meta</p>
+            </div>
+          </div>
+
+          <div class="player-card computer-card">
+            <span>🟡</span>
+            <div>
+              <strong>Ordenador</strong>
+              <p id="computer-count">0 / 4 fichas en meta</p>
+            </div>
+          </div>
+
+          <div class="dice-area">
+            <div id="dice" class="dice">🎲</div>
+            <button id="roll-button" class="primary-button">Tirar dado</button>
+          </div>
+
+          <p id="game-status" class="game-status">
+            Pulsa tirar dado para comenzar.
+          </p>
+
+          <button id="restart-game" class="secondary-button">
+            Nueva partida
+          </button>
+
+          <div class="rules">
+            <h3>Reglas básicas</h3>
+            <ul>
+              <li>Necesitas un 5 para sacar una ficha.</li>
+              <li>El dado indica cuántas casillas avanzas.</li>
+              <li>Puedes capturar fichas del rival.</li>
+              <li>Las casillas seguras protegen las fichas.</li>
+              <li>Necesitas el número exacto para llegar a meta.</li>
+              <li>Gana quien lleve sus cuatro fichas a casa.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORGANIZADOR DE MOCHILA -->
+    <section id="mochila" class="page">
+      <div class="section-heading">
+        <h2>🎒 Organizador de mochila</h2>
+        <p>Prepara tu mochila para clase. Añade el material que necesitas y marca lo que ya has preparado.</p>
+      </div>
+
+      <div class="backpack-card">
+        <h3>Añadir material</h3>
+
+        <form id="item-form">
+          <div class="form-grid">
+            <div>
+              <label for="item-name">Nombre del material</label>
+              <input
+                id="item-name"
+                type="text"
+                placeholder="Ej. Libro de matemáticas"
+                maxlength="60"
+                required
+              >
+            </div>
+
+            <div>
+              <label for="item-category">Asignatura o categoría</label>
+              <select id="item-category">
+                <option value="General">General</option>
+                <option value="Matemáticas">Matemáticas</option>
+                <option value="Lengua">Lengua</option>
+                <option value="Inglés">Inglés</option>
+                <option value="Biología">Biología</option>
+                <option value="Historia">Historia</option>
+                <option value="Educación Física">Educación Física</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-item" class="primary-button">
+              Añadir material
+            </button>
+            <button type="button" id="cancel-edit" class="secondary-button hidden">
+              Cancelar
+            </button>
+          </div>
+
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="backpack-card">
+        <div class="list-heading">
+          <h3>Mi lista de material</h3>
+          <span id="item-total">0 elementos</span>
+        </div>
+
+        <div class="progress-info">
+          <span id="progress-text">0 de 0 preparados</span>
+          <span id="progress-percent">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="filters">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="pending">Pendientes</button>
+          <button class="filter" data-filter="done">Preparados</button>
+        </div>
+
+        <div id="item-list" class="item-list">
+          <p class="empty-message">Todavía no has añadido material.</p>
+        </div>
+
+        <button id="clear-done" class="secondary-button clear-button">
+          Eliminar material preparado
+        </button>
+      </div>
+
+      <p class="storage-note">
+        💾 Tus datos se guardan automáticamente en este navegador.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto escolar · HTML, CSS y JavaScript</p>
+  </footer>
+
+</body>
+</html>
